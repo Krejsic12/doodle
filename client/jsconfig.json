@@ -1,0 +1,10 @@
+// jsconfig.json configuration for the client-side project
+
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

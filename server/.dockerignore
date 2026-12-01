@@ -1,0 +1,6 @@
+# Keep local credentials and database files out of the build context.
+.env
+data/
+# The image builds the jar itself, so ignore local build output and IDE files.
+target/
+.idea/
