@@ -9,7 +9,11 @@ import inizio.interview.doodle.persistent.JpaSearchResultItemRepository;
 import inizio.interview.doodle.persistent.JpaSearchResultRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,18 +22,26 @@ import java.util.Optional;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 class SearchResultServiceTest {
 
-    private final JpaSearchResultRepository resultRepo = mock(JpaSearchResultRepository.class);
-    private final JpaSearchResultItemRepository itemRepo = mock(JpaSearchResultItemRepository.class);
-    private final SearchClientInterface searchClient = mock(SearchClientInterface.class);
-    private final SearchParserInterface searchParser = mock(SearchParserInterface.class);
-    private final SearchResultService service =
-            new SearchResultService(resultRepo, itemRepo, searchClient, searchParser);
+    @Mock
+    private JpaSearchResultRepository resultRepo;
+
+    @Mock
+    private JpaSearchResultItemRepository itemRepo;
+
+    @Mock
+    private SearchClientInterface searchClient;
+
+    @Mock
+    private SearchParserInterface searchParser;
+
+    @InjectMocks
+    private SearchResultService service;
 
     @Test
     void getSearchResultById_returnsStoredResult() {
